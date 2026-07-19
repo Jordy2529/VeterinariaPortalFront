@@ -2,9 +2,10 @@
 
 **Portal del dueño (cliente)** de VetSaaS / Veniva Vet. React + TypeScript (strict) + Vite + Tailwind.
 Es la app **del cliente** (no del staff): el dueño entra a ver **solo lo suyo**. Consume el **plano portal**
-del backend `VeterinariaBack` bajo `/api/v1/portal/*` (M16, RF-037). Vive en su propio subdominio
-(`mi.<clínica>`), separado de la app de la clínica (`VeterinariaFront`) y del panel INDATA
-(`VeterinariaAdminFront`).
+del backend `VeterinariaBack` bajo `/api/v1/portal/*` (M16, RF-037). Se sirve en la **ruta `/portal`** del
+subdominio de la clínica (`<clínica>.tudominio.com/portal`, vía Caddy `handle_path /portal/*`): el tenant sale
+del slug igual que la app del staff, y el plano lo separan la cookie `vp_access` + la policy "Portal". Por eso
+la app se compila con `base: '/portal/'` (Vite) y el router usa ese `basename`.
 
 ## Reglas clave
 

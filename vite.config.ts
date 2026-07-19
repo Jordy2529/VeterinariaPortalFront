@@ -6,6 +6,9 @@ import react from '@vitejs/plugin-react';
 const apiTarget = process.env.VITE_DEV_API_TARGET ?? 'http://localhost:5081';
 
 export default defineConfig({
+  // El portal se sirve bajo la ruta /portal del subdominio de la clínica
+  // (Caddy: handle_path /portal/*). La base alinea las URLs de los assets y del router.
+  base: '/portal/',
   plugins: [react()],
   server: {
     host: true,
