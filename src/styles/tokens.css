@@ -1,0 +1,111 @@
+/* ============================================================
+   Veniva Vet — Design Tokens
+   Multi-tenant SaaS veterinario · React + Tailwind
+   ------------------------------------------------------------
+   Colores en canales RGB separados por espacios para permitir
+   opacidad en Tailwind:  rgb(var(--brand-500) / <alpha-value>)
+
+   Arquitectura multi-tenant:
+   - :root            → tema base de la plataforma (neutro)
+   - [data-theme=dark]→ modo oscuro
+   - [data-tenant=x]  → SOLO sobreescribe la rampa --brand-*.
+                        Neutros, semánticos y chrome quedan fijos.
+   ============================================================ */
+
+:root {
+  /* ---- Marca (sobreescribible por tenant) ---- */
+  --brand-50:  240 250 247;
+  --brand-100: 213 241 233;
+  --brand-200: 169 226 211;
+  --brand-300: 116 204 184;
+  --brand-400:  67 177 153;
+  --brand-500:  31 154 131;
+  --brand-600:  20 126 107;   /* fill de botones: AA con texto blanco */
+  --brand-700:  19 100  87;
+  --brand-800:  19  80  71;
+  --brand-900:  16  67  59;
+
+  /* ---- Acento coral (plataforma, uso reservado) ---- */
+  --accent-50:  253 243 239;
+  --accent-100: 251 225 216;
+  --accent-400: 238 120  89;
+  --accent-500: 231  93  59;
+  --accent-600: 207  72  38;
+
+  /* ---- Neutros cálidos (UI) ---- */
+  --neutral-50:  247 245 242;
+  --neutral-100: 239 236 230;
+  --neutral-200: 231 226 217;
+  --neutral-300: 213 206 194;
+  --neutral-400: 176 168 155;
+  --neutral-500: 132 124 111;
+  --neutral-600:  99  91  80;
+  --neutral-700:  74  68  60;
+  --neutral-800:  51  47  41;
+  --neutral-900:  33  30  26;
+
+  /* ---- Roles de superficie / texto / borde (claro) ---- */
+  --bg:            247 245 242;
+  --surface:       255 255 255;
+  --surface-2:     250 249 246;
+  --sunken:        242 239 233;
+  --border:        231 226 217;
+  --border-strong: 213 206 194;
+  --text:          41 37 33;
+  --text-2:        107 100 89;
+  --muted:         154 145 134;
+  --disabled:      195 188 176;
+
+  /* ---- Chrome (navegación, fijo entre modos y tenants) ---- */
+  --chrome:        27 35 32;
+  --chrome-2:      38 48 44;
+
+  /* ---- Semánticos (claro) ---- */
+  --success:     47 168  79;  --success-bg: 237 247 239;  --success-fg:  31 122  63;  --success-border: 191 227 200;
+  --warning:    224 161   0;  --warning-bg: 253 246 231;  --warning-fg: 138  97   0;  --warning-border: 240 220 166;
+  --error:      229  72  77;  --error-bg:   253 238 238;  --error-fg:  194  52  52;  --error-border:   242 194 194;
+  --info:        62 123 250;  --info-bg:    238 243 253;  --info-fg:    40  87 196;  --info-border:    196 213 246;
+
+  /* ---- Tipografía / radios / sombras / espaciado ---- */
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+  --ring: 0 0 0 3px rgb(var(--brand-500) / .30);
+}
+
+/* ============================================================
+   Modo oscuro
+   ============================================================ */
+[data-theme="dark"] {
+  --bg:            23 20 16;
+  --surface:       33 30 25;
+  --surface-2:     38 34 28;
+  --sunken:        18 16 13;
+  --border:        54 49 42;
+  --border-strong: 74 68 59;
+  --text:          242 239 233;
+  --text-2:        179 169 155;
+  --muted:         132 123 110;
+  --disabled:      74 68 59;
+
+  --success:     79 206 118;  --success-bg:  18 41 26;  --success-fg: 116 214 147;  --success-border:  31 82 51;
+  --warning:    230 178  60;  --warning-bg:  43 34  7;  --warning-fg: 239 194  87;  --warning-border:  92 71 18;
+  --error:      238 106 106;  --error-bg:    46 20 20;  --error-fg:  243 145 145;  --error-border:    92 38 38;
+  --info:        91 141 239;  --info-bg:     16 31 61;  --info-fg:   130 169 246;  --info-border:     36 65 122;
+
+  --ring: 0 0 0 3px rgb(var(--brand-500) / .40);
+}
+
+/* ============================================================
+   Ejemplos de override por tenant
+   El cliente aporta su hex → generas la rampa (50–900) en build
+   o con un helper y la inyectas aquí. Solo cambia --brand-*.
+   ============================================================ */
+[data-tenant="huellitas"] {
+  --brand-50:  244 241 254;  --brand-100: 230 223 252;  --brand-200: 206 191 249;
+  --brand-300: 173 149 242;  --brand-400: 144 111 232;  --brand-500: 124  92 224;
+  --brand-600: 104  65 201;  --brand-700:  87  52 163;  --brand-800:  72  45 131;  --brand-900:  60  39 105;
+}
+[data-tenant="petblue"] {
+  --brand-50:  238 244 253;  --brand-100: 214 229 251;  --brand-200: 174 203 246;
+  --brand-300: 125 171 239;  --brand-400:  79 138 231;  --brand-500:  47 116 224;
+  --brand-600:  31  91 192;  --brand-700:  26  74 156;  --brand-800:  26  63 128;  --brand-900:  24  53 102;
+}
