@@ -11,8 +11,11 @@ la app se compila con `base: '/portal/'` (Vite) y el router usa ese `basename`.
 
 - **Actor = dueño (cliente), no staff.** Autenticación por su **propio plano**: token con claim
   `plane="portal"` en cookie HttpOnly `vp_access`. No usa ni ve nada del staff.
-- **Login passwordless por OTP:** el dueño ingresa su correo → recibe un código → entra. **Sin refresh**
-  en el MVP: ante 401 (sesión expirada) el guard manda al login (re-pide OTP).
+- **Login passwordless por OTP:** el dueño ingresa su correo → recibe un código → entra. **Con refresh**
+  (cookie propia `vp_refresh`, acotada a `/api/v1/portal/auth`): ante un 401 el `apiClient` rota la sesión
+  y reintenta **una** vez; solo si el refresh tampoco sirve se manda al login a re-pedir OTP. El refresh en
+  vuelo se **comparte** entre peticiones simultáneas: lanzar varios rotaría el token varias veces y la
+  detección de reuso del backend lo leería como robo, revocando la sesión del dueño.
 - **Cookies HttpOnly:** `apiClient` (axios) con `withCredentials: true`, sin header Authorization.
 - **Cero URLs literales:** todas las rutas del API salen de `src/services/endpoints.ts`.
 - **Envelope** `{ success, codigo_respuesta, mensaje_respuesta, data, errors }`: leer `data`, actuar por
@@ -32,12 +35,17 @@ la app se compila con `base: '/portal/'` (Vite) y el router usa ese `basename`.
 - **Citas** (`/portal/citas`), **Facturas** (`/portal/facturas`) y **Recetas** (`/portal/recetas`) — listas
   solo-lectura de lo del dueño.
 - Capa `features/portal` (portalApi + tipos), `features/auth` (AuthProvider/authContext), `features/branding`.
+- **Sesión que sobrevive al vencimiento del access** (backlog §4, cerrado en el backend): el access dura
+  15 minutos, así que sin refresh el dueño recibía un correo con código cada vez que se le vencía. Ahora
+  el interceptor lo renueva solo. El reintento de la petición original va **fuera** del `try` del refresh:
+  si falla por un 500 o por red, es un error de esa petición y no una sesión muerta — deslogear ahí sería
+  castigar al dueño por un fallo del servidor.
 
 ## Estructura
 
 ```
 src/
-  services/   apiClient.ts (axios, sin refresh), endpoints.ts, apiError.ts
+  services/   apiClient.ts (axios + refresh con reintento único), endpoints.ts, apiError.ts
   config/     env.ts (VITE_API_BASE_URL), routes.ts
   features/   auth/ (AuthProvider, authContext), portal/ (portalApi, types), branding/
   components/ ProtectedRoute, layout/PortalLayout, ui/ (Button, Input, Alert, Badge, Icon, Spinner)

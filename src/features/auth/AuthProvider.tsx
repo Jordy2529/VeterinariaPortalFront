@@ -5,8 +5,9 @@ import type { PortalMe } from '../portal/types';
 import { AuthContext, type AuthState } from './authContext';
 
 /**
- * Bootstrap de sesión del portal: intenta `/portal/me` con la cookie; si responde, hay sesión. Ante un
- * 401 fuera de auth (sesión expirada, sin refresh en el MVP), limpia la sesión y el guard manda al login.
+ * Bootstrap de sesión del portal: intenta `/portal/me` con la cookie; si responde, hay sesión. El
+ * `apiClient` renueva sola la sesión ante un 401 (rota el refresh y reintenta), así que llegar acá
+ * significa que el refresh tampoco sirvió: se limpia la sesión y el guard manda al login.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<PortalMe | null>(null);
